@@ -7,14 +7,14 @@ use Ditscheri\ThrottleSnooping\SnoopingRateLimiter;
 use Exception;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Throwable;
 
 class ThrottleSnoopingMiddlewareTest extends TestCase
 {
-    /**
-     * @test
-     * @dataProvider snoopingStatusCodes
-     * */
+    #[Test]
+    #[DataProvider('snoopingStatusCodes')]
     public function it_increments_attempts_for_listed_codes($statusCode)
     {
         $request = new Request();
@@ -31,10 +31,8 @@ class ThrottleSnoopingMiddlewareTest extends TestCase
         ];
     }
 
-    /**
-     * @test
-     * @dataProvider friendlyStatusCodes
-     * */
+    #[Test]
+    #[DataProvider('friendlyStatusCodes')]
     public function it_does_not_increment_attempts_for_other_codes($statusCode)
     {
         $request = new Request();
@@ -51,7 +49,7 @@ class ThrottleSnoopingMiddlewareTest extends TestCase
         ];
     }
 
-    /** @test */
+    #[Test]
     public function it_prevents_execution_when_blocked()
     {
         $request = new Request();
